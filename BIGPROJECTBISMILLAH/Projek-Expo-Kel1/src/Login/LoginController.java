@@ -20,8 +20,8 @@ public class LoginController {
 
     @FXML
     public void handleLogin(ActionEvent event) {
-        String inputUser = txtUsername.getText();
-        String inputPass = txtPassword.getText();
+        String inputUser = txtUsername.getText().trim();
+        String inputPass = txtPassword.getText().trim();
 
         if (inputUser.isEmpty() || inputPass.isEmpty()) {
             lblPesanError.setText("Username dan Password wajib diisi!");
@@ -34,16 +34,18 @@ public class LoginController {
             try {
                 String fxmlPath = "";
                 String judulWindow = "";
+                String role = userAktif.getRole();
 
-                if (userAktif.getRole().equalsIgnoreCase("Pelanggan")) {
+                // ===== CEK ROLE =====
+                if (role.equalsIgnoreCase("Admin")) {
+                    fxmlPath = "/Admin/AdminDashboard.fxml";
+                    judulWindow = "SINARING - Dashboard Admin";
+                } else if (role.equalsIgnoreCase("Owner")) {
+                    fxmlPath = "/Owner/OwnerDashboard.fxml";
+                    judulWindow = "SINARING - Dashboard Owner";
+                } else {
                     fxmlPath = "/Pelanggan/PelangganDashboard.fxml";
                     judulWindow = "SINARING - Dashboard Pelanggan";
-                } else if (userAktif.getRole().equalsIgnoreCase("Owner")) {
-                    fxmlPath = "/Login/OwnerDashboard.fxml";
-                    judulWindow = "SINARING - Dashboard Owner";
-                } else if (userAktif.getRole().equalsIgnoreCase("Admin")) {
-                    fxmlPath = "/Login/AdminDashboard.fxml";
-                    judulWindow = "SINARING - Dashboard Admin";
                 }
 
                 Parent root = FXMLLoader.load(getClass().getResource(fxmlPath));

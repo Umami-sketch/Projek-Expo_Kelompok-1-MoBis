@@ -1,18 +1,17 @@
 package model;
 
-import com.thoughtworks.xstream.XStream;
-import com.thoughtworks.xstream.annotations.XStreamAlias;
-import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
-import java.io.*;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
 
-@XStreamAlias("menu")
 public class Menu {
 
-    @XStreamAsAttribute
     private String id;
-
     private String namaMenu;
     private String deskripsi;
     private double harga;
@@ -30,45 +29,39 @@ public class Menu {
         this.status = status;
     }
 
-    // === GETTER ===
+    // GETTER
     public String getId() { return id; }
     public String getNamaMenu() { return namaMenu; }
     public String getDeskripsi() { return deskripsi; }
     public double getHarga() { return harga; }
     public String getStatus() { return status; }
 
-    // === SETTER ===
-    public void setId(String id) { this.id = id; }
-    public void setNamaMenu(String namaMenu) { this.namaMenu = namaMenu; }
-    public void setDeskripsi(String deskripsi) { this.deskripsi = deskripsi; }
-    public void setHarga(double harga) { this.harga = harga; }
-    public void setStatus(String status) { this.status = status; }
-
-    // === AMBIL SEMUA MENU ===
+    // AMBIL SEMUA MENU
     public static List<Menu> getAllMenu() {
+        List<Menu> list = new ArrayList<>();
         try {
-            File file = new File(FILE_PATH);
-            if (!file.exists()) return new ArrayList<>();
+            File xmlFile = new File(FILE_PATH);
+            if (!xmlFile.exists()) return list;
 
-            XStream xstream = new XStream();
-            xstream.processAnnotations(Menu.class);
-            xstream.alias("menus", List.class);
+            DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+            Document doc = dBuilder.parse(xmlFile);
+            doc.getDocumentElement().normalize();
 
-            @SuppressWarnings("unchecked")
-            List<Menu> list = (List<Menu>) xstream.fromXML(file);
-            return list != null ? list : new ArrayList<>();
+            NodeList nList = doc.getElementsByTagName("menu");
+            for (int i = 0; i < nList.getLength(); i++) {
+                Element el = (Element) nList.item(i);
+                list.add(new Menu(
+                    el.getAttribute("id"),
+                    el.getElementsByTagName("namaMenu").item(0).getTextContent(),
+                    el.getElementsByTagName("deskripsi").item(0).getTextContent(),
+                    Double.parseDouble(el.getElementsByTagName("harga").item(0).getTextContent()),
+                    el.getElementsByTagName("status").item(0).getTextContent()
+                ));
+            }
         } catch (Exception e) {
             e.printStackTrace();
-            return new ArrayList<>();
         }
+        return list;
     }
-
-    private static XStream getXStream() {
-    XStream xstream = new XStream();
-    xstream.processAnnotations(Menu.class);
-    xstream.alias("menus", List.class);
-    xstream.allowTypes(new Class[]{Menu.class, List.class, ArrayList.class});
-    xstream.allowTypesByWildcard(new String[]{"model.*"});
-    return xstream;
-}
 }

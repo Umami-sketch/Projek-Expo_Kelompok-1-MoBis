@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list>
+<menus>
     <menu id="M001">
         <namaMenu>Nasi Box Spesial</namaMenu>
-        <deskripsi>Nasi box dengan ayam geprek, sambal, dan lalapan</deskripsi>
+        <deskripsi>Nasi putih, ayam goreng, tempe, sambal</deskripsi>
         <harga>25000</harga>
         <status>aktif</status>
     </menu>
     <menu id="M002">
         <namaMenu>Nasi Gudeg Komplit</namaMenu>
-        <deskripsi>Nasi gudeg dengan ayam kampung, telur, dan sambal krecek</deskripsi>
+        <deskripsi>Nasi gudeg, ayam, krecek, telur</deskripsi>
         <harga>28000</harga>
         <status>aktif</status>
     </menu>
     <menu id="M003">
-        <namaMenu>Catering Prasmanan</namaMenu>
-        <deskripsi>Paket prasmanan untuk acara 50+ porsi</deskripsi>
-        <harga>45000</harga>
+        <namaMenu>Nasi Padang</namaMenu>
+        <deskripsi>Rendang, gulai, sambal</deskripsi>
+        <harga>30000</harga>
         <status>aktif</status>
     </menu>
-</list>
+</menus>

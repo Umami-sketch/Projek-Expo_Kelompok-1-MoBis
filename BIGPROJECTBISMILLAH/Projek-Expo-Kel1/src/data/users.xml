@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list>
+<users>
     <user>
         <username>admin1</username>
-        <password>admin123</password>
+        <password>123</password>
         <role>Admin</role>
     </user>
     <user>
@@ -10,4 +10,4 @@
         <password>owner123</password>
         <role>Owner</role>
     </user>
-</list>
+</users>

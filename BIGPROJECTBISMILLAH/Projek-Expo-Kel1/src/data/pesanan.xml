@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list>
+<orders>
     <order id="ORD-011">
         <usernamePelanggan>Pelanggan Aktif</usernamePelanggan>
         <namaMenu>Nasi Box Spesial</namaMenu>
@@ -33,4 +33,4 @@
         <statusPembayaran>DP</statusPembayaran>
         <totalHarga>2250000.0</totalHarga>
     </order>
-</list>
+</orders>
