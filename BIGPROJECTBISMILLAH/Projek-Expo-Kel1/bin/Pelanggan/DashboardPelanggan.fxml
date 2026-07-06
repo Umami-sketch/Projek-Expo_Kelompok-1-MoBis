@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" 
+            fx:controller="Pelanggan.DashboardPelangganController"
+            prefWidth="730.0" prefHeight="600.0" style="-fx-background-color: #FAF5EC;"
+            stylesheets="@../style.css">
+
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <VBox spacing="20.0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <!-- HEADER -->
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <Text text="Dashboard" styleClass="headline-large" style="-fx-fill: #000000;"/>
+            <Text text="Selamat datang, Pelanggan!" styleClass="body-text" style="-fx-fill: #666666; -fx-padding: 0 0 0 10;"/>
+        </HBox>
+
+        <Separator styleClass="separator-line"/>
+
+        <!-- STATISTIK CARD -->
+        <HBox spacing="15.0">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                <Text text="Total Pesanan" styleClass="stat-label"/>
+                <Text fx:id="txtTotalPesanan" text="0" styleClass="stat-number"/>
+                <Text text="Semua pesanan Anda" styleClass="stat-desc"/>
+            </VBox>
+            <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                <Text text="Pesanan Aktif" styleClass="stat-label"/>
+                <Text fx:id="txtPesananAktif" text="0" styleClass="stat-number"/>
+                <Text text="Menunggu diproses" styleClass="stat-desc"/>
+            </VBox>
+            <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                <Text text="Total Pengeluaran" styleClass="stat-label"/>
+                <Text fx:id="txtTotalPengeluaran" text="Rp 0" styleClass="stat-number"/>
+                <Text text="Bulan ini" styleClass="stat-desc"/>
+            </VBox>
+        </HBox>
+
+        <!-- RECENT ORDERS -->
+        <VBox spacing="10.0">
+            <Text text="Recent Orders" styleClass="headline-medium" style="-fx-fill: #000000;"/>
+            <TableView fx:id="tableRecentOrders" prefHeight="250.0" styleClass="table-view">
+                <columns>
+                    <TableColumn fx:id="colId" text="ORDER ID" prefWidth="100.0"/>
+                    <TableColumn fx:id="colMenu" text="MENU" prefWidth="150.0"/>
+                    <TableColumn fx:id="colQty" text="QTY" prefWidth="60.0"/>
+                    <TableColumn fx:id="colTanggal" text="DATE" prefWidth="110.0"/>
+                    <TableColumn fx:id="colStatus" text="STATUS" prefWidth="120.0"/>
+                    <TableColumn fx:id="colTotal" text="TOTAL" prefWidth="120.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+    </VBox>
+</AnchorPane>

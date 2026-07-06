@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" 
+            fx:controller="Pelanggan.RiwayatPesananController"
+            prefWidth="730.0" prefHeight="600.0" style="-fx-background-color: #FAF5EC;"
+            stylesheets="@../style.css">
+
+    <padding>
+        <Insets top="20" right="30" bottom="20" left="30"/>
+    </padding>
+
+    <VBox spacing="15.0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <Text text="Riwayat Pesanan" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-fill: #000000;"/>
+            <Text text="Lihat semua pesanan Anda" style="-fx-font-size: 13; -fx-fill: #666666; -fx-padding: 0 0 0 10;"/>
+        </HBox>
+
+        <Separator style="-fx-background-color: #E0E0E0;"/>
+
+        <VBox fx:id="riwayatContainer" spacing="12.0"/>
+
+    </VBox>
+</AnchorPane>

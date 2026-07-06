@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list>
+    <user>
+        <username>admin1</username>
+        <password>admin123</password>
+        <role>Admin</role>
+    </user>
+    <user>
+        <username>owner1</username>
+        <password>owner123</password>
+        <role>Owner</role>
+    </user>
+</list>

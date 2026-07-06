@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane prefWidth="1000.0" prefHeight="650.0" 
+            xmlns="http://javafx.com/javafx" 
+            xmlns:fx="http://javafx.com/fxml" 
+            fx:controller="Pelanggan.PelangganDashboardController"
+            stylesheets="@../style.css">
+    
+    <left>
+        <VBox spacing="15.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #FAF5EC; -fx-border-width: 0 1 0 0;" prefWidth="260.0">
+            <padding>
+                <Insets top="30.0" right="15.0" bottom="30.0" left="20.0"/>
+            </padding>
+            
+            <!-- LOGO -->
+            <HBox spacing="8.0" alignment="CENTER_LEFT">
+                <Label text="🍽️" style="-fx-font-size: 35; -fx-text-fill: #F54D2D; -fx-background-color: transparent;"/>
+                <VBox spacing="2.0">
+                    <Text text="SINARING" style="-fx-font-weight: bold; -fx-font-size: 30; -fx-fill: #F54D2D;"/>
+                    <Text text="SARI RAHAYU" style="-fx-font-size: 18; -fx-fill: #666666; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+            
+            <Separator style="-fx-background-color: #FAF5EC;"/>
+            
+            <!-- MENU (TANPA DASHBOARD) -->
+            <Text text="MAIN MENU" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-letter-spacing: 1; -fx-fill: #999999;"/>
+            
+            <Button fx:id="btnDaftarMenu" text="Daftar Menu" onAction="#tampilkanDaftarMenu" prefWidth="230.0"/>
+            <Button fx:id="btnBuatPesanan" text="Buat Pesanan" onAction="#tampilkanBuatPesanan" prefWidth="230.0"/>
+            <Button fx:id="btnRiwayatPesanan" text="Riwayat Pesanan" onAction="#tampilkanRiwayatPesanan" prefWidth="230.0"/>
+            <Button fx:id="btnLangganan" text="Langganan" onAction="#tampilkanLangganan" prefWidth="230.0"/>
+            <Button fx:id="btnPembayaran" text="Pembayaran" onAction="#tampilkanPembayaran" prefWidth="230.0"/>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <!-- USER -->
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <VBox>
+                    <Text fx:id="txtNamaUser" text="Pelanggan" style="-fx-font-weight: bold; -fx-fill: #000000; -fx-font-size: 16;"/>
+                    <Text text="Pelanggan" style="-fx-font-size: 13; -fx-fill: #666666;"/>
+                </VBox>
+            </HBox>
+            
+            <Button text="Keluar" onAction="#handleLogout" style="-fx-background-color: #F54D2D; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-font-size: 15;" prefWidth="230.0"/>
+        </VBox>
+    </left>
+    
+    <center>
+        <AnchorPane fx:id="paneKontenTengah" style="-fx-background-color: #FAF5EC;"/>
+    </center>
+    
+</BorderPane>

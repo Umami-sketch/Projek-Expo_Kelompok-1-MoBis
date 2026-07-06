@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<orders>
+  <order idPesanan="ORD-038">
+    <usernamePelanggan>Pelanggan Aktif</usernamePelanggan>
+    <namaMenu>Nasi Box Spesial</namaMenu>
+    <jumlahPorsi>1</jumlahPorsi>
+    <tanggalPengiriman>10 juli 2025</tanggalPengiriman>
+    <alamatPengiriman>jalan godean</alamatPengiriman>
+    <catatanKhusus>enak ya</catatanKhusus>
+    <statusPesanan>Dikonfirmasi</statusPesanan>
+    <statusPembayaran>Belum Lunas</statusPembayaran>
+    <totalHarga>25000.0</totalHarga>
+  </order>
+</orders>

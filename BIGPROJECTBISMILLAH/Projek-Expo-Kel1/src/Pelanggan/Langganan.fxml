@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" 
+            fx:controller="Pelanggan.LanggananController"
+            prefWidth="730.0" prefHeight="600.0" style="-fx-background-color: #FAF5EC;"
+            stylesheets="@../style.css">
+
+    <padding>
+        <Insets top="20" right="30" bottom="20" left="30"/>
+    </padding>
+
+    <VBox spacing="15.0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <!-- HEADER -->
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <Text text="Langganan" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-fill: #000000;"/>
+            <Text text="Kelola paket langganan Anda" style="-fx-font-size: 13; -fx-fill: #666666; -fx-padding: 0 0 0 10;"/>
+        </HBox>
+
+        <Separator style="-fx-background-color: #E0E0E0;"/>
+
+        <!-- ===== PAKET BULANAN & DETAIL (GRID 2 KOLOM) ===== -->
+        <GridPane hgap="15" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <!-- PAKET BULANAN -->
+            <VBox style="-fx-background-color: #E8F5E9; -fx-border-color: #A5D6A7; -fx-border-radius: 8; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);" spacing="4.0" GridPane.columnIndex="0">
+                <Text text="Paket Bulanan" style="-fx-font-weight: bold; -fx-font-size: 14; -fx-fill: #2E7D32;"/>
+                <Text text="Sisa Hari" style="-fx-font-size: 12; -fx-fill: #666;"/>
+                <Text fx:id="txtSisaHari" text="14" style="-fx-font-weight: bold; -fx-font-size: 28; -fx-fill: #F54D2D;"/>
+                <Text text="Berakhir Pada" style="-fx-font-size: 12; -fx-fill: #666;"/>
+                <Text fx:id="txtBerakhir" text="17 Juli 2026" style="-fx-font-weight: bold; -fx-font-size: 14; -fx-fill: #000000;"/>
+            </VBox>
+
+            <!-- DETAIL PAKET -->
+            <VBox style="-fx-background-color: #FFF3E0; -fx-border-color: #FFCC80; -fx-border-radius: 8; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);" spacing="4.0" GridPane.columnIndex="1">
+                <Text text="Detail Paket" style="-fx-font-weight: bold; -fx-font-size: 14; -fx-fill: #E65100;"/>
+                <Text text="Menu Langganan" style="-fx-font-size: 12; -fx-fill: #666;"/>
+                <Text fx:id="txtMenuLangganan" text="Nasi Box Spesial" style="-fx-font-weight: bold; -fx-font-size: 14; -fx-fill: #000000;"/>
+                <Text text="Durasi" style="-fx-font-size: 12; -fx-fill: #666;"/>
+                <Text fx:id="txtDurasi" text="30 hari" style="-fx-font-weight: bold; -fx-font-size: 14; -fx-fill: #000000;"/>
+                <Text text="Status Pembayaran" style="-fx-font-size: 12; -fx-fill: #666;"/>
+                <Text fx:id="txtStatusPembayaran" text="Lunas" style="-fx-font-weight: bold; -fx-font-size: 14; -fx-fill: #2E7D32;"/>
+            </VBox>
+        </GridPane>
+
+        <!-- ===== DETAIL TAMBAHAN (JUMLAH PER HARI, TOTAL BIAYA, HARI IZIN) ===== -->
+        <GridPane hgap="15" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33"/>
+                <ColumnConstraints percentWidth="33"/>
+                <ColumnConstraints percentWidth="34"/>
+            </columnConstraints>
+
+            <VBox style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-radius: 8; -fx-padding: 12; -fx-alignment: center;" spacing="3.0" GridPane.columnIndex="0">
+                <Text text="Jumlah per Hari" style="-fx-font-size: 11; -fx-fill: #666;"/>
+                <Text text="10 porsi" style="-fx-font-weight: bold; -fx-font-size: 16; -fx-fill: #F54D2D;"/>
+            </VBox>
+            <VBox style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-radius: 8; -fx-padding: 12; -fx-alignment: center;" spacing="3.0" GridPane.columnIndex="1">
+                <Text text="Total Biaya" style="-fx-font-size: 11; -fx-fill: #666;"/>
+                <Text text="Rp 7.500.000" style="-fx-font-weight: bold; -fx-font-size: 16; -fx-fill: #F54D2D;"/>
+            </VBox>
+            <VBox style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-radius: 8; -fx-padding: 12; -fx-alignment: center;" spacing="3.0" GridPane.columnIndex="2">
+                <Text text="Hari Izin Digunakan" style="-fx-font-size: 11; -fx-fill: #666;"/>
+                <Text fx:id="txtHariIzin" text="0" style="-fx-font-weight: bold; -fx-font-size: 16; -fx-fill: #F54D2D;"/>
+            </VBox>
+        </GridPane>
+
+        <!-- ===== STATISTIK PENGIRIMAN ===== -->
+        <HBox spacing="15.0">
+            <VBox style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-radius: 8; -fx-padding: 12; -fx-alignment: center;" spacing="3.0" HBox.hgrow="ALWAYS">
+                <Text text="Total Pengiriman" style="-fx-font-size: 11; -fx-fill: #666;"/>
+                <Text fx:id="txtTotalPengiriman" text="16" style="-fx-font-weight: bold; -fx-font-size: 18; -fx-fill: #F54D2D;"/>
+            </VBox>
+            <VBox style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-radius: 8; -fx-padding: 12; -fx-alignment: center;" spacing="3.0" HBox.hgrow="ALWAYS">
+                <Text text="Berhasil Dikirim" style="-fx-font-size: 11; -fx-fill: #666;"/>
+                <Text fx:id="txtBerhasilDikirim" text="16" style="-fx-font-weight: bold; -fx-font-size: 18; -fx-fill: #F54D2D;"/>
+            </VBox>
+            <VBox style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-radius: 8; -fx-padding: 12; -fx-alignment: center;" spacing="3.0" HBox.hgrow="ALWAYS">
+                <Text text="Hari Izin" style="-fx-font-size: 11; -fx-fill: #666;"/>
+                <Text fx:id="txtHariIzinStat" text="0" style="-fx-font-weight: bold; -fx-font-size: 18; -fx-fill: #F54D2D;"/>
+            </VBox>
+        </HBox>
+
+        <!-- ===== KELOLA IZIN LANGGANAN ===== -->
+        <Separator style="-fx-background-color: #E0E0E0;"/>
+
+        <VBox spacing="10.0">
+            <Text text="Kelola Izin Langganan" style="-fx-font-weight: bold; -fx-font-size: 15; -fx-fill: #000000;"/>
+            <Text text="Pilih tanggal yang tidak ingin menerima pesanan. Pengaturan harus dilakukan H-2 sebelumnya." style="-fx-font-size: 11; -fx-fill: #666;"/>
+
+            <!-- KALENDER -->
+            <VBox style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-radius: 8; -fx-padding: 15;" spacing="10.0">
+                <!-- Header Bulan -->
+                <HBox spacing="15.0" alignment="CENTER">
+                    <Button text="← Prev" onAction="#handlePrevMonth" style="-fx-background-color: #FAF5EC; -fx-text-fill: #333; -fx-font-weight: bold; -fx-background-radius: 4; -fx-padding: 4 12;"/>
+                    <Text fx:id="txtBulanTahun" text="Juli 2026" style="-fx-font-weight: bold; -fx-font-size: 15; -fx-fill: #000000;"/>
+                    <Button text="Next →" onAction="#handleNextMonth" style="-fx-background-color: #FAF5EC; -fx-text-fill: #333; -fx-font-weight: bold; -fx-background-radius: 4; -fx-padding: 4 12;"/>
+                </HBox>
+
+                <!-- Grid Hari -->
+                <GridPane fx:id="gridKalender" hgap="5" vgap="5">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="14.28"/>
+                        <ColumnConstraints percentWidth="14.28"/>
+                        <ColumnConstraints percentWidth="14.28"/>
+                        <ColumnConstraints percentWidth="14.28"/>
+                        <ColumnConstraints percentWidth="14.28"/>
+                        <ColumnConstraints percentWidth="14.28"/>
+                        <ColumnConstraints percentWidth="14.28"/>
+                    </columnConstraints>
+                </GridPane>
+
+                <!-- Legenda -->
+                <HBox spacing="15.0" alignment="CENTER_LEFT">
+                    <HBox spacing="4.0" alignment="CENTER">
+                        <Region style="-fx-background-color: #2E7D32; -fx-min-width: 12; -fx-min-height: 12; -fx-border-radius: 2;"/>
+                        <Text text="Hari Ini" style="-fx-font-size: 11; -fx-fill: #666;"/>
+                    </HBox>
+                    <HBox spacing="4.0" alignment="CENTER">
+                        <Region style="-fx-background-color: #F54D2D; -fx-min-width: 12; -fx-min-height: 12; -fx-border-radius: 2;"/>
+                        <Text text="Izin Dipilih" style="-fx-font-size: 11; -fx-fill: #666;"/>
+                    </HBox>
+                    <HBox spacing="4.0" alignment="CENTER">
+                        <Region style="-fx-background-color: #E0E0E0; -fx-min-width: 12; -fx-min-height: 12; -fx-border-radius: 2;"/>
+                        <Text text="Tidak Dapat" style="-fx-font-size: 11; -fx-fill: #666;"/>
+                    </HBox>
+                </HBox>
+            </VBox>
+
+            <!-- Tombol Batal & Simpan -->
+            <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                <Button text="Batal" onAction="#handleBatal" style="-fx-background-color: #FAF5EC; -fx-text-fill: #333; -fx-font-weight: bold; -fx-background-radius: 4; -fx-font-size: 13; -fx-padding: 6 20;"/>
+                <Button text="Simpan Pengaturan" onAction="#handleSimpan" style="-fx-background-color: #F54D2D; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4; -fx-font-size: 13; -fx-padding: 6 20;"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</AnchorPane>
